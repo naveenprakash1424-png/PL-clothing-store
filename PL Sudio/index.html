@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000">
+  <title>PL Studio — Built for the real ones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="home-page" data-page="home">
+  <header class="site-header home-header">
+    <a class="brand" href="index.html#home">
+      <img class="brand-logo" src="assets/images/pl-studio-logo-transparent.png" alt="">
+    </a>
+    <button class="menu-toggle" type="button">
+      <span>☰</span><span>Menu</span>
+    </button>
+    <nav class="primary-nav" id="primary-nav">
+      <a class="is-current" href="index.html#home">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#collections">Collections</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Streetwear / Culture / You</p>
+        <h1><span>Built for</span><span>the real</span><span>ones.</span></h1>
+        <p class="hero-copy">More than clothing — it's a mindset. Everyday essentials made for the ones who move their own way.</p>
+        <a class="btn btn--outline" href="shop.html">Shop the collection <span>→</span></a>
+      </div>
+      <div class="hero-signature">Independent streetwear<br>Made for every day</div>
+    </section>
+
+    <section class="section section--category category-section" id="collections">
+     <p class="eyebrow">Limited pieces</p>
+      <div class="category-intro">
+        <h2 id="collections-title">Explore PL Studio Collections</h2>
+        <p>Streetwear essentials for every part of your day.</p>
+      </div>
+      <div class="category-strip">
+        <a class="category-card" href="shop.html?category=tshirts">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="" loading="lazy">
+          <div class="category-copy"><h3>T-shirts</h3><span>Shop now →</span></div>
+        </a>
+        <a class="category-card" href="shop.html?category=outerwear">
+          <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="" loading="lazy">
+          <div class="category-copy"><h3>Collections</h3><span>Shop now →</span></div>
+        </a>
+        <a class="category-card" href="shop.html?category=accessories">
+          <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="" loading="lazy">
+          <div class="category-copy"><h3>Accessories</h3><span>Shop now →</span></div>
+        </a>
+        <a class="category-card" href="shop.html?category=new-arrivals">
+          <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="" loading="lazy">
+          <div class="category-copy"><h3>New arrivals</h3><span>Shop now →</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--featured" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">The pieces everyone's wearing</p><h2>Popular Trends</h2></div>
+        <a class="view-all" href="shop.html">View all →</a>
+      </div>
+      <div class="products" id="home-products"></div>
+      <nav class="pagination" id="home-pagination"></nav>
+    </section>
+
+    <section class="section section--featured" id="limited-products">
+      <div class="section-heading">
+        <div><p class="eyebrow">Limited pieces</p><h2 id="limited-products-title">Limited Products</h2></div>
+      </div>
+      <div class="products" id="limited-product-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a href="index.html#home">
+        <img class="brand-logo" src="assets/images/pl-studio-logo-transparent.png" alt="PL Studio">
+      </a>
+    </div>
+    <div class="footer-main">
+      <ul class="footer-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="footer-center">
+        <div class="footer-social">
+          <a href="#">Twitter</a>
+          <a href="#">Pinterest</a>
+          <a href="#">Instagram</a>
+        </div>
+        <p class="newsletter-status" hidden></p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns / Exchanges</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">&copy; 2026 PL Studio</p>
+  </footer>
+  <script src="js/common.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>

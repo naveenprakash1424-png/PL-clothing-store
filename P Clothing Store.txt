@@ -1,0 +1,36 @@
+P Clothing Store
+
+PL Sudio/
+|-- assets/
+|   `-- images/
+|       |-- about-hero.png
+|       |-- about-story-background.png
+|       |-- contact-hero.png
+|       |-- footer-fashion.png
+|       |-- fresh-drops-final-banner.png
+|       |-- pl-studio-logo.png
+|       |-- pl-studio-logo-transparent.png
+|       |-- shop-hero.png
+|       |-- shop-sale-ribbon.png
+|       |-- streetwear-hero.jpg
+|       `-- streetwear-hero.png
+|-- css/
+|   |-- common.css
+|   |-- home.css
+|   |-- shop.css
+|   |-- about.css
+|   |-- contact.css
+|   `-- cart.css
+|-- js/
+|   |-- common.js
+|   |-- home.js
+|   |-- shop.js
+|   |-- contact.js
+|   `-- cart.js
+|-- images/
+|   `-- streetwear-hero.png
+|-- index.html
+|-- shop.html
+|-- about.html
+|-- contact.html
+`-- cart.html

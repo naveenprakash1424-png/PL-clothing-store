@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000">
+  <title>Shop all — PL Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400&family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body class="catalog-page" data-page="catalog">
+  <header class="site-header">
+    <a class="brand" href="index.html#home">
+      <img class="brand-logo" src="assets/images/pl-studio-logo-transparent.png" alt="">
+    </a>
+    <button class="menu-toggle" type="button">
+      <span>☰</span><span>Menu</span>
+    </button>
+    <nav class="primary-nav" id="primary-nav">
+      <a href="index.html#home">Home</a>
+      <a class="is-current" href="shop.html">Shop</a>
+      <a href="index.html#collections">Collections</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="shop-hero">
+      <h1 class="visually-hidden" id="shop-hero-title">Everything New, Everything You</h1>
+      <p class="visually-hidden">Browse the latest from PL Studio.</p>
+      <img class="shop-hero-image" src="assets/images/shop-hero.png" alt="">
+      <section class="shop-sale">
+        <h2 class="shop-sale-small">HOLIDAY</h2>
+        <p class="shop-sale-big">SALE</p>
+        <p class="shop-sale-offer">SAVE UP TO 35% OFF</p>
+        <p class="shop-sale-date">Now through Dec. 30th</p>
+        <img class="shop-sale-ribbon" src="assets/images/shop-sale-ribbon.png" alt="">
+      </section>
+    </section>
+
+    <nav class="catalog-categories" id="catalog-categories"></nav>
+    <section class="section section--catalog" id="shop-catalog">
+      <div class="section-title-row">
+        <div><p class="eyebrow">Made for the everyday</p><h2>Shop all</h2></div>
+        <span class="result-count" id="result-count"></span>
+      </div>
+      <form class="catalog-tools" id="catalog-form">
+        <label class="search-field">
+          <span class="visually-hidden">Search products</span>
+          <input type="search" name="q" placeholder="Search products">
+        </label>
+        <label class="filter-field">
+          <span class="visually-hidden">Filter by collection</span>
+          <select name="category">
+            <option value="">All collections</option>
+          </select>
+        </label>
+        <button class="btn btn--primary" type="submit">Apply filters</button>
+        <a class="clear-link" id="clear-filters" href="shop.html" hidden>Clear</a>
+      </form>
+      <div class="product-grid" id="catalog-products"></div>
+      <nav class="pagination" id="catalog-pagination"></nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a href="index.html#home">
+        <img class="brand-logo" src="assets/images/pl-studio-logo-transparent.png" alt="PL Studio">
+      </a>
+    </div>
+    <div class="footer-main">
+      <ul class="footer-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="footer-center">
+        <div class="footer-social">
+          <a href="#">Twitter</a>
+          <a href="#">Pinterest</a>
+          <a href="#">Instagram</a>
+        </div>
+        
+      </div>
+      <ul class="footer-links">
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns / Exchanges</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">&copy; 2026 PL Studio</p>
+  </footer>
+  <script src="js/common.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</body>
+</html>
