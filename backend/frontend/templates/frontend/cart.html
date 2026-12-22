@@ -1,0 +1,34 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff">
+  <title>My Cart — PL Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'frontend/css/common.css' %}?v=footer-social-1">
+  <link rel="stylesheet" href="{% static 'frontend/css/cart.css' %}?v=cart-shipping-1">
+</head>
+<body class="cart-page" data-page="cart">
+  {% include 'frontend/partials/_nav.html' %}
+
+  <main>
+    <section class="section section--cart cart-section">
+      <div class="cart-top">
+        <span aria-hidden="true"></span>
+        <h1 class="cart-title">My cart</h1>
+        <a class="continue-shopping" href="/shop.html">← Continue shopping</a>
+      </div>
+      <div id="cart-content"></div>
+      <p class="message message-error" id="cart-error" hidden></p>
+    </section>
+  </main>
+
+  {% include 'frontend/partials/_footer.html' %}
+  <script src="{% static 'frontend/js/common.js' %}?v=tag-discounts-1" defer></script>
+  <script src="{% static 'frontend/js/cart.js' %}?v=tag-discounts-1" defer></script>
+</body>
+</html>

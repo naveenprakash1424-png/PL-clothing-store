@@ -1,0 +1,134 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order history — PL Studio</title>
+  <link rel="stylesheet" href="{% static 'frontend/css/common.css' %}?v=footer-social-1">
+  <link rel="stylesheet" href="{% static 'frontend/css/orders.css' %}?v=orders-3">
+</head>
+<body class="orders-page order-history-page">
+  {% include 'frontend/partials/_nav.html' %}
+  {% csrf_token %}
+  <main class="orders-main">
+    <section class="orders-section" aria-label="Order history">
+      <div class="title-group">
+        <h1>Order history</h1>
+        <p>Track, review and reorder your purchases</p>
+      </div>
+
+      <div class="orders-toolbar">
+        <div class="orders-tabs" role="tablist" aria-label="Filter orders by status">
+          <button class="orders-tab" type="button" role="tab" data-order-filter="all" aria-selected="true">All orders</button>
+          <button class="orders-tab" type="button" role="tab" data-order-filter="processing" aria-selected="false">Processing</button>
+          <button class="orders-tab" type="button" role="tab" data-order-filter="completed" aria-selected="false">Completed</button>
+          <button class="orders-tab" type="button" role="tab" data-order-filter="cancelled" aria-selected="false">Cancelled</button>
+        </div>
+
+        <div class="orders-date-filter">
+          <label for="orders-date-from">From</label>
+          <input id="orders-date-from" type="date">
+          <span class="orders-date-to-label">To</span>
+          <label class="orders-visually-hidden" for="orders-date-to">To date</label>
+          <input id="orders-date-to" type="date">
+          <a class="orders-clear-filter" id="orders-clear-filter" href="#" hidden>Clear</a>
+        </div>
+      </div>
+
+      <div class="orders-list" id="orders-list">
+        {% for order in orders %}
+        <article class="order-history-card"
+          data-order-card
+          data-order-number="{{ order.order_number }}"
+          data-order-status="{% if order.status == 'cancelled' %}cancelled{% else %}processing{% endif %}"
+          data-order-date="{{ order.created_at|date:'Y-m-d' }}"
+          data-order-total="{{ order.total }}">
+          <header class="order-history-header">
+            <div class="order-history-meta">
+              <p><strong>Order :</strong> #{{ order.order_number }}</p>
+              <p><strong>Order date :</strong> <time data-order-date-display datetime="{{ order.created_at|date:'Y-m-d' }}">{{ order.created_at|date:"j M Y" }}</time></p>
+            </div>
+            {% if order.status != 'cancelled' %}
+            <a class="invoice-button" href="{% url 'frontend:order_detail' order.order_number %}">Show invoice</a>
+            {% endif %}
+          </header>
+
+          <div class="order-history-items">
+            {% for item in order.items.all %}
+            <article class="order-history-item" data-order-item>
+              {% if item.product.image %}
+              <img class="order-history-image" src="{{ item.product.image }}" alt="{{ item.product_name }}">
+              {% else %}
+              <span class="order-history-image-placeholder" aria-hidden="true"></span>
+              {% endif %}
+
+              <div class="order-history-product">
+                <h2>{{ item.product_name }}</h2>
+                <p class="order-history-brand">By: PL Studio</p>
+                <div class="order-history-price-line">
+                  <span>Qty: {{ item.quantity }}</span>
+                  <strong>Price ₹{{ item.subtotal|floatformat:2 }}</strong>
+                </div>
+              </div>
+
+              <div class="order-history-status">
+                <span class="order-history-muted">Status</span>
+                {% if order.status == 'cancelled' %}
+                <strong class="order-history-status-value status-cancelled" data-item-status-text>Cancelled</strong>
+                {% else %}
+                <strong class="order-history-status-value status-processing" data-item-status-text>Processing</strong>
+                {% endif %}
+              </div>
+
+              <div class="order-history-date">
+                {% if order.status == 'cancelled' %}
+                <span class="order-history-muted" data-item-date-label>Cancelled on</span>
+                {% else %}
+                <span class="order-history-muted" data-item-date-label>Delivery expected by</span>
+                {% endif %}
+                <strong data-item-date-value>Date unavailable</strong>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+
+          <footer class="order-history-footer{% if order.status == 'cancelled' %} order-history-footer-cancelled{% endif %}">
+            {% if order.status != 'cancelled' %}
+            <div class="order-history-footer-cell order-history-cancel-cell">
+              <button class="order-cancel-button" type="button" data-order-number="{{ order.order_number }}">
+                <span aria-hidden="true">✕</span> Cancel order
+              </button>
+            </div>
+            {% endif %}
+            <div class="order-history-footer-cell order-history-payment" data-payment-copy>
+              {% if order.status == 'cancelled' %}
+              Order cancelled
+              {% elif order.status == 'paid' or order.status == 'shipped' %}
+              Payment is successful
+              {% else %}
+              Payment pending
+              {% endif %}
+            </div>
+            <div class="order-history-footer-cell order-history-total">
+              <span>Total price:</span>
+              <strong data-order-total-display>{% if order.status == 'cancelled' %}₹0.00{% else %}₹{{ order.total|floatformat:2 }}{% endif %}</strong>
+            </div>
+          </footer>
+        </article>
+        {% endfor %}
+      </div>
+
+      <div class="orders-empty-state" id="orders-empty-state" {% if orders %}hidden{% endif %}>
+        <h2>No orders found</h2>
+        <p>Try another tab or date range.</p>
+        <button class="orders-show-all" id="orders-show-all" type="button">Show all orders</button>
+      </div>
+      <p class="orders-history-status" id="orders-history-status" role="status" aria-live="polite" hidden></p>
+    </section>
+  </main>
+  {% include 'frontend/partials/_footer.html' %}
+  <script src="{% static 'frontend/js/common.js' %}?v=orders-3" defer></script>
+  <script src="{% static 'frontend/js/orders.js' %}?v=orders-4" defer></script>
+</body>
+</html>

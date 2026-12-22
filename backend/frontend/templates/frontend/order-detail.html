@@ -1,0 +1,110 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ order.order_number }} — PL Studio</title>
+  <link rel="stylesheet" href="{% static 'frontend/css/common.css' %}?v=footer-social-1">
+  <link rel="stylesheet" href="{% static 'frontend/css/orders.css' %}?v=order-detail-preview-1">
+</head>
+<body class="orders-page order-detail-page">
+  {% include 'frontend/partials/_nav.html' %}
+  <main class="orders-main order-detail-main">
+    <section class="order-detail-section">
+      {% with order_items=order.items.all %}
+      <div class="order-detail-top">
+        <div class="order-detail-title">
+          <div class="title-group">
+            <h1>{{ order.order_number }}</h1>
+            <p>{% if order.status == 'cancelled' %}Cancelled{% elif order.status == 'shipped' %}Shipped{% elif order.status == 'paid' %}Processing{% else %}Placed{% endif %} order</p>
+          </div>
+          <div class="order-detail-meta">
+            <span class="order-detail-chip status-{{ order.status }}">{% if order.status == 'cancelled' %}Cancelled{% elif order.status == 'shipped' %}Shipped{% elif order.status == 'paid' %}Processing{% else %}Placed{% endif %}</span>
+            <span>Placed on <time datetime="{{ order.created_at|date:'Y-m-d' }}">{{ order.created_at|date:"jS M Y" }}</time></span>
+            <span data-order-item-count>{{ order_items|length }} item{{ order_items|length|pluralize }}</span>
+          </div>
+        </div>
+        <a class="order-detail-back" href="{% url 'frontend:orders' %}">
+          <span aria-hidden="true">←</span> Back to orders
+        </a>
+      </div>
+
+      <div class="order-detail-layout">
+        <div class="order-detail-column">
+          <section class="order-detail-card" aria-labelledby="order-customer-title">
+            <h2 id="order-customer-title">Customer</h2>
+            <dl class="order-detail-list">
+              <div><dt>Name</dt><dd>{{ order.customer_name }}</dd></div>
+              <div><dt>Email</dt><dd>{{ order.customer_email }}</dd></div>
+              <div><dt>Phone</dt><dd>{{ order.customer_phone }}</dd></div>
+              <div><dt>Shipping address</dt><dd>{{ order.shipping_address|linebreaksbr }}</dd></div>
+            </dl>
+          </section>
+
+          <section class="order-detail-card" aria-labelledby="order-progress-title">
+            <h2 id="order-progress-title">Order progress</h2>
+            {% if order.status == 'cancelled' %}
+            <p class="order-detail-cancel-note">This order was cancelled.</p>
+            {% else %}
+            <div class="order-detail-steps" role="list" aria-label="Order progress">
+              <div class="order-detail-step {% if order.status == 'pending' %}is-current{% else %}is-complete{% endif %}" role="listitem">
+                <span class="order-detail-dot" aria-hidden="true">{% if order.status != 'pending' %}✓{% endif %}</span>
+                <span>Placed</span>
+              </div>
+              <div class="order-detail-step {% if order.status == 'paid' %}is-current{% elif order.status == 'shipped' %}is-complete{% endif %}" role="listitem">
+                <span class="order-detail-dot" aria-hidden="true">{% if order.status == 'shipped' %}✓{% endif %}</span>
+                <span>Processing</span>
+              </div>
+              <div class="order-detail-step {% if order.status == 'shipped' %}is-current{% endif %}" role="listitem">
+                <span class="order-detail-dot" aria-hidden="true"></span>
+                <span>Shipped</span>
+              </div>
+              <div class="order-detail-step" role="listitem">
+                <span class="order-detail-dot" aria-hidden="true"></span>
+                <span>Delivered</span>
+              </div>
+            </div>
+            {% endif %}
+          </section>
+        </div>
+
+        <aside class="order-detail-card order-detail-items" aria-labelledby="order-items-title">
+          <h2 id="order-items-title">Items</h2>
+          <div class="order-detail-item-list">
+            {% for item in order_items %}
+            <div class="order-detail-item" data-order-quantity="{{ item.quantity }}">
+              {% if item.product.image %}
+              <img class="order-detail-image" src="{{ item.product.image }}" alt="{{ item.product_name }}">
+              {% else %}
+              <span class="order-detail-image-placeholder" role="img" aria-label="{{ item.product_name }}"></span>
+              {% endif %}
+              <div class="order-detail-product">
+                <strong>{{ item.product_name }}</strong>
+                <small>× {{ item.quantity }}</small>
+              </div>
+              <strong class="order-detail-price">₹{{ item.subtotal|floatformat:2 }}</strong>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="order-detail-total">
+            <span>Total</span>
+            <strong>₹{{ order.total|floatformat:2 }}</strong>
+          </div>
+        </aside>
+      </div>
+      {% endwith %}
+    </section>
+  </main>
+  {% include 'frontend/partials/_footer.html' %}
+  <script src="{% static 'frontend/js/common.js' %}?v=orders-3" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const quantities = Array.from(document.querySelectorAll("[data-order-quantity]"));
+      const itemCount = quantities.reduce((total, item) => total + Number(item.dataset.orderQuantity), 0);
+      const countLabel = document.querySelector("[data-order-item-count]");
+      countLabel.textContent = `${itemCount} ${itemCount === 1 ? "item" : "items"}`;
+    });
+  </script>
+</body>
+</html>

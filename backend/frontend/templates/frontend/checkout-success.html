@@ -1,0 +1,126 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Order — PL Studio</title>
+  <link rel="stylesheet" href="{% static 'frontend/css/common.css' %}?v=footer-social-1">
+  <link rel="stylesheet" href="{% static 'frontend/css/order-confirmation.css' %}?v=order-confirmation-3">
+</head>
+<body class="order-page">
+  {% include 'frontend/partials/_nav.html' %}
+  <main class="order-main">
+    <div class="order-container">
+      <header class="order-heading">
+        <h1>Your Order</h1>
+        <p class="order-id">Order ID : <strong>{{ order.order_number }}</strong></p>
+        <p class="order-thanks">Thank you. Your order has been confirmed.</p>
+      </header>
+
+      <div class="order-actions">
+        <a class="btn btn--outline" href="{% url 'frontend:shop' %}"><span aria-hidden="true">←</span> Continue shopping</a>
+        <a class="btn btn--outline" href="{% url 'frontend:orders' %}">View orders</a>
+      </div>
+
+      <div class="order-layout">
+        <section class="order-left" aria-label="Order items and summary">
+          {% for item in order.items.all %}
+          <article class="order-card order-item-card">
+            {% if item.product.image %}
+            <img class="order-item-image" src="{{ item.product.image }}" alt="{{ item.product_name }}">
+            {% endif %}
+            <div class="order-item-copy">
+              <p class="order-item-category">{{ item.product.category.name }}</p>
+              <h2>{{ item.product_name }}</h2>
+              <p class="order-item-meta">Qty {{ item.quantity }}</p>
+            </div>
+            <strong class="order-item-price">₹{{ item.subtotal }}</strong>
+          </article>
+          {% endfor %}
+
+          <details class="order-card order-summary-card" open>
+            <summary>
+              <span>Order Summary</span>
+              <span class="order-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="order-summary-content">
+              <div class="order-summary-row">
+                <span>Subtotal</span>
+                <strong>₹{{ order.total }}</strong>
+              </div>
+              <div class="order-summary-divider"></div>
+              <div class="order-summary-row order-summary-total">
+                <span>Total</span>
+                <strong>₹{{ order.total }}</strong>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <aside class="order-right">
+          <details class="order-card customer-card" open>
+            <summary>
+              <span>Customer</span>
+              <span class="order-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="customer-name">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+                <circle cx="8" cy="5" r="2.5"></circle>
+                <path d="M3 14c.4-2.6 2.2-4 5-4s4.6 1.4 5 4"></path>
+              </svg>
+              <span>{{ order.customer_name }}</span>
+            </p>
+            {% if order.user %}
+            {% with order_count=order.user.orders.count %}
+            <p class="customer-order-count">{{ order_count }} Order{% if order_count != 1 %}s{% endif %}</p>
+            {% endwith %}
+            {% endif %}
+          </details>
+
+          <section class="order-card information-card" aria-labelledby="customer-information-title">
+            <h2 id="customer-information-title">Customer Information</h2>
+            <p class="contact-line">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+                <rect x="1.5" y="3" width="13" height="10" rx="1"></rect>
+                <path d="m2 4 6 5 6-5"></path>
+              </svg>
+              <a href="mailto:{{ order.customer_email }}">{{ order.customer_email }}</a>
+            </p>
+            <p class="contact-line">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+                <path d="M4 1.5h2l1 3-1.5 1.2a10 10 0 0 0 4.8 4.8L11.5 9l3 1v2c0 1-.8 2-1.8 2C7 13.6 2.4 9 2 3.3c0-1 .9-1.8 2-1.8Z"></path>
+              </svg>
+              <a href="tel:{{ order.customer_phone }}">{{ order.customer_phone }}</a>
+            </p>
+          </section>
+
+          <section class="order-card address-card" aria-labelledby="shipping-address-title">
+            <h2 id="shipping-address-title">Shipping Address</h2>
+            <p class="address-name">{{ order.customer_name }}</p>
+            <address class="address-lines">{{ order.shipping_address }}</address>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query={{ order.shipping_address|urlencode }}" target="_blank" rel="noopener">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+                <path d="M13 6.5c0 3.5-5 8-5 8s-5-4.5-5-8a5 5 0 1 1 10 0Z"></path>
+                <circle cx="8" cy="6.5" r="1.6"></circle>
+              </svg>
+              <span>Select on map</span>
+            </a>
+          </section>
+
+          <details class="order-card billing-card" open>
+            <summary>
+              <span>Billing Address</span>
+              <span class="order-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="billing-copy">Same as shipping address</p>
+          </details>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+  {% include 'frontend/partials/_footer.html' %}
+  <script src="{% static 'frontend/js/common.js' %}?v=checkout-1" defer></script>
+</body>
+</html>

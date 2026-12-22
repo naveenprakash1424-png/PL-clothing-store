@@ -1,0 +1,50 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000">
+  <title>Our story — PL Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'frontend/css/common.css' %}?v=footer-social-1">
+  <link rel="stylesheet" href="{% static 'frontend/css/about.css' %}?v=title-2">
+</head>
+<body class="about-page" data-page="about">
+  {% include 'frontend/partials/_nav.html' %}
+
+  <main>
+    <section class="about-hero">
+      <h1 class="visually-hidden" id="about-hero-title">Not trends. Just pieces you’ll love wearing.</h1>
+      <p class="visually-hidden">Essentials for every day.</p>
+      <img class="about-hero-image" src="{% static 'frontend/assets/images/about-hero.png' %}" alt="">
+    </section>
+    <section class="story-section">
+      <img class="story-background" src="{% static 'frontend/assets/images/about-story-background.png' %}" alt="">
+      <div class="story-copy">
+        <p class="eyebrow">The PL Studio mindset / 01</p>
+        <h2>Wear what moves you.</h2>
+        <p>We believe what you wear should feel like you. PL Studio brings together relaxed essentials, considered details, and a point of view that leaves room for your own.</p>
+        <p>From the first layer to the finishing touch, each piece is designed to work hard in your everyday rotation — and to be worn your way.</p>
+        <p class="story-signature">Independent streetwear<br>Made for every day</p>
+      </div>
+    </section>
+    <section class="values-section">
+      <div class="title-group values-title-group">
+        <h2 id="values-title">Made to be lived in.</h2>
+        <p>What we stand for / 02</p>
+      </div>
+      <div class="values-grid">
+        <article class="value-card"><span class="value-number">01</span><h3>Everyday comfort</h3><p>Easy fits and wearable layers made for the pace of real life.</p></article>
+        <article class="value-card"><span class="value-number">02</span><h3>Personal style</h3><p>Versatile pieces that make space for your own combinations and expression.</p></article>
+        <article class="value-card"><span class="value-number">03</span><h3>Built to repeat</h3><p>Wardrobe staples you can reach for, wear often, and make your own.</p></article>
+      </div>
+    </section>
+  </main>
+
+  {% include 'frontend/partials/_footer.html' %}
+  <script src="{% static 'frontend/js/common.js' %}" defer></script>
+</body>
+</html>

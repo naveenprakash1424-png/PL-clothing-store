@@ -1,0 +1,26 @@
+{% load static %}
+<header class="site-header{% if active_header %} {{ active_header }}{% endif %}">
+  <a class="brand" href="{% url 'frontend:index' %}#home">
+    <img class="brand-logo" src="{% static 'frontend/assets/images/pl-studio-logo-transparent.png' %}" alt="">
+  </a>
+  <button class="menu-toggle" type="button">
+    <span>☰</span><span>Menu</span>
+  </button>
+  <nav class="primary-nav" id="primary-nav">
+    <div class="nav-left">
+      <a{% if active_page == 'home' %} class="is-current"{% endif %} href="{% url 'frontend:index' %}#home">Home</a>
+      <a{% if active_page == 'shop' %} class="is-current"{% endif %} href="{% url 'frontend:shop' %}">Shop</a>
+      <a{% if active_page == 'about' %} class="is-current"{% endif %} href="{% url 'frontend:about' %}">About</a>
+      <a{% if active_page == 'contact' %} class="is-current"{% endif %} href="{% url 'frontend:contact' %}">Contact</a>
+    </div>
+    <div class="nav-right">
+      {% if user.is_authenticated %}
+        <a{% if active_page == 'orders' %} class="is-current"{% endif %} href="{% url 'frontend:orders' %}">Orders</a>
+        <a{% if active_page == 'profile' %} class="is-current"{% endif %} href="{% url 'frontend:profile' %}">Profile</a>
+        <a href="{% url 'frontend:logout' %}">Logout</a>
+      {% else %}
+        <a{% if active_page == 'login' %} class="is-current"{% endif %} href="{% url 'frontend:login' %}">Sign in</a>
+      {% endif %}
+    </div>
+  </nav>
+</header>

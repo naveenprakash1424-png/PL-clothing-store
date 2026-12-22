@@ -1,0 +1,80 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — PL Studio</title>
+  <link rel="stylesheet" href="{% static 'frontend/css/common.css' %}?v=footer-social-1">
+  <link rel="stylesheet" href="{% static 'frontend/css/checkout.css' %}?v=checkout-2">
+  <link rel="stylesheet" href="{% static 'frontend/css/checkout-design.css' %}?v=checkout-design-6">
+</head>
+<body class="checkout-page checkout-new" data-page="checkout">
+  {% include 'frontend/partials/_nav.html' %}
+  <main class="checkout-main">
+    <section class="checkout-section">
+      <a class="btn btn--outline back-to-cart" href="{% url 'frontend:cart' %}"><span aria-hidden="true">←</span> Back to cart</a>
+      <div class="checkout-layout">
+        <form class="checkout-form" id="checkout-form" novalidate>
+          {% csrf_token %}
+          <div class="checkout-tabs" role="tablist" aria-label="Checkout steps">
+            <button class="checkout-tab" id="customer-tab" type="button" role="tab" aria-selected="true" aria-controls="step-customer">Customer information</button>
+            <button class="checkout-tab" id="payment-tab" type="button" role="tab" aria-selected="false" aria-controls="step-payment">Payment details</button>
+          </div>
+          <section class="checkout-step" id="step-customer" role="tabpanel" aria-labelledby="customer-tab">
+            <div class="checkout-form-heading">
+              <h1>Checkout</h1>
+              <p>Complete your delivery details before paying.</p>
+            </div>
+            <label class="checkout-field">
+              <span class="checkout-field-label">Customer name</span>
+              <input type="text" name="customer_name" required minlength="2" placeholder="Full name">
+            </label>
+            <label class="checkout-field">
+              <span class="checkout-field-label">Email</span>
+              <input type="email" name="customer_email" required placeholder="name@email.com">
+            </label>
+            <label class="checkout-field">
+              <span class="checkout-field-label">Phone</span>
+              <input type="tel" name="customer_phone" required minlength="7" placeholder="Phone number">
+            </label>
+            <label class="checkout-field">
+              <span class="checkout-field-label">Shipping address</span>
+              <textarea name="shipping_address" required minlength="10" rows="3" placeholder="Street, city, postal code"></textarea>
+            </label>
+            <button class="checkout-continue-button" id="continue-to-payment" type="button">Continue to payment</button>
+          </section>
+          <section class="checkout-step" id="step-payment" role="tabpanel" aria-labelledby="payment-tab" hidden>
+            <div class="checkout-payment-heading">
+              <h2>Payment method</h2>
+              <p>Choose how you would like to pay.</p>
+            </div>
+            <div class="checkout-payment-options" role="radiogroup" aria-label="Payment method">
+              <label class="checkout-payment-option is-selected">
+                <input type="radio" name="payment_method" value="cod" checked>
+                <span>Cash on delivery</span>
+              </label>
+              <label class="checkout-payment-option">
+                <input type="radio" name="payment_method" value="online">
+                <span>Online payment</span>
+              </label>
+            </div>
+            <p class="checkout-status" id="checkout-status" hidden></p>
+            <button class="btn btn--primary checkout-pay-button" id="pay-button" type="submit">Pay now</button>
+          </section>
+        </form>
+        <aside class="checkout-summary">
+          <h2>Current order</h2>
+          <p class="checkout-summary-subtext">The sum of all payments for your items.</p>
+          <div id="checkout-items"></div>
+          <div class="checkout-total"><span>Subtotal</span><strong id="checkout-total">₹0.00</strong></div>
+          <div class="checkout-item-count"><span>Items</span><strong id="checkout-item-count">0</strong></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  {% include 'frontend/partials/_footer.html' %}
+  <script src="{% static 'frontend/js/common.js' %}?v=tag-discounts-1" defer></script>
+  <script src="{% static 'frontend/js/checkout.js' %}?v=tag-discounts-1" defer></script>
+</body>
+</html>

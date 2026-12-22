@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account — PL Studio</title>
+  <link rel="stylesheet" href="{% static 'frontend/css/common.css' %}?v=footer-social-1">
+</head>
+<body class="auth-page signup-page">
+  {% include 'frontend/partials/_nav.html' %}
+  <main class="auth-main">
+    <section class="auth-card">
+      <h1 class="auth-title">Join PL Studio</h1>
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn--primary" type="submit">Create account</button>
+      </form>
+      <div class="auth-divider"><span>OR</span></div>
+      <p class="auth-switch">Already have an account? <a href="{% url 'frontend:login' %}">  Sign in</a></p>
+    </section>
+  </main>
+  {% include 'frontend/partials/_footer.html' %}
+  <script src="{% static 'frontend/js/common.js' %}" defer></script>
+</body>
+</html>

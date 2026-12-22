@@ -1,0 +1,123 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000">
+  <title>PL Studio — Built for the real ones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'frontend/css/common.css' %}?v=product-image-loading-1">
+  <link rel="stylesheet" href="{% static 'frontend/css/home.css' %}?v=product-image-loading-1">
+  <link rel="stylesheet" href="{% static 'frontend/css/collection-cards.css' %}?v=collection-showcase-2">
+</head>
+<body class="home-page" data-page="home">
+  {% include 'frontend/partials/_nav.html' %}
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-slides" aria-hidden="true">
+        <img class="hero-slide is-active" src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&amp;fit=crop&amp;w=1800&amp;q=90" alt="">
+        <img class="hero-slide" src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&amp;fit=crop&amp;w=1800&amp;q=90" alt="">
+        <img class="hero-slide" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&amp;fit=crop&amp;w=1800&amp;q=90" alt="">
+        <img class="hero-slide" src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&amp;fit=crop&amp;w=1800&amp;q=90" alt="">
+        <img class="hero-slide" src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&amp;fit=crop&amp;w=1800&amp;q=90" alt="">
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">Streetwear / Culture / You</p>
+        <h1><span>Built for</span><span>the real</span><span>ones.</span></h1>
+        <p class="hero-copy">More than clothing — it's a mindset. Everyday essentials made for the ones who move their own way.</p>
+        <a class="btn btn--outline" href="{% url 'frontend:shop' %}">Shop the collection <span>→</span></a>
+      </div>
+      <div class="hero-signature">Independent streetwear<br>Made for every day</div>
+      <div class="hero-controls">
+        <button class="hero-control hero-control-prev" type="button" data-hero-action="prev" aria-label="Previous slide">←</button>
+        <span class="hero-counter"><span id="hero-current">1</span> / 5</span>
+        <button class="hero-control hero-control-next" type="button" data-hero-action="next" aria-label="Next slide">→</button>
+      </div>
+    </section>
+
+    <section class="section section--category category-section collection-showcase" id="collections">
+      <div class="collection-intro">
+        <div class="title-group">
+          <h2>Shop by Collection</h2>
+          <p>Find your style, one category at a time</p>
+        </div>
+      </div>
+      <div class="collection-row" id="men">
+        <div class="category-strip">
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=tshirts"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>T-Shirts</h3><span>Learn more</span></div><div class="card-offer"><small>Up to</small><b>40% OFF</b></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=outerwear"><img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Shirts</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=bottoms"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Jeans &amp; Trousers</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=outerwear"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Jackets</h3><span>Learn more</span></div><div class="card-offer"><small>Up to</small><b>30% OFF</b></div></a>
+        </div>
+      </div>
+
+      <div class="collection-row" id="women">
+        <div class="category-strip">
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=tshirts"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Tops</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=outerwear"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Dresses</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=bottoms"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Jeans</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=accessories"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Co-ord Sets</h3><span>Learn more</span></div></a>
+        </div>
+      </div>
+
+      <div class="collection-row" id="sweaters">
+        <div class="category-strip">
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=outerwear"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Sweaters</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=outerwear"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Hoodies</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=outerwear"><img src="https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Sweatshirts</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=outerwear"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Cardigans</h3><span>Learn more</span></div></a>
+        </div>
+      </div>
+
+      <div class="collection-row" id="accessories">
+        <div class="category-strip">
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=accessories"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Caps</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=accessories"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Bags</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=accessories"><img src="https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Belts</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=accessories"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Watches</h3><span>Learn more</span></div></a>
+        </div>
+      </div>
+
+      <div class="collection-row" id="limited">
+        <div class="category-strip">
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=outerwear"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Limited Edition</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=new-arrivals"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>New Arrivals</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=tshirts"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Best Sellers</h3><span>Learn more</span></div></a>
+          <a class="category-card" href="{% url 'frontend:shop' %}?category=bottoms"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="" loading="lazy" decoding="async" width="700" height="800"><div class="category-copy"><h3>Sale</h3><span>Learn more</span></div><div class="card-offer"><small>Up to</small><b>60% OFF</b></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--featured" id="shop">
+      <div class="section-heading">
+        <div class="title-group">
+          <h2>Popular Trends</h2>
+          <p>The pieces everyone's wearing</p>
+        </div>
+        <a class="view-all" href="{% url 'frontend:shop' %}">View all →</a>
+      </div>
+      <div class="products" id="home-products"></div>
+      <nav class="pagination" id="home-pagination"></nav>
+    </section>
+
+    <section class="section section--featured" id="limited-products">
+      <div class="section-heading">
+        <div class="title-group">
+          <h2 id="limited-products-title">Limited Products</h2>
+          <p>Limited pieces</p>
+        </div>
+      </div>
+      <div class="products" id="limited-product-grid"></div>
+      <nav class="pagination" id="limited-product-pagination" aria-label="Limited products pages"></nav>
+    </section>
+  </main>
+
+  {% include 'frontend/partials/_footer.html' %}
+  {% include 'frontend/partials/_card.html' %}
+  <script src="{% static 'frontend/js/common.js' %}?v=product-image-loading-1" defer></script>
+  <script src="{% static 'frontend/js/home.js' %}?v=slideshow-autoplay-1" defer></script>
+</body>
+</html>

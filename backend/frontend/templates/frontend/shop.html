@@ -1,0 +1,95 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000">
+  <title>Shop all — PL Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400&family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'frontend/css/common.css' %}?v=product-image-loading-1">
+  <link rel="stylesheet" href="{% static 'frontend/css/shop.css' %}?v=product-image-loading-1">
+</head>
+<body class="catalog-page" data-page="catalog">
+  {% include 'frontend/partials/_nav.html' %}
+
+  <main>
+    <section class="shop-hero">
+      <h1 class="visually-hidden" id="shop-hero-title">Everything New, Everything You</h1>
+      <p class="visually-hidden">Browse the latest from PL Studio.</p>
+      <img class="shop-hero-image" src="{% static 'frontend/assets/images/shop-hero.png' %}" alt="">
+      <section class="shop-sale">
+        <h2 class="shop-sale-small">HOLIDAY</h2>
+        <p class="shop-sale-big">SALE</p>
+        <p class="shop-sale-offer">SAVE UP TO 35% OFF</p>
+        <p class="shop-sale-date">Now through Dec. 30th</p>
+        <img class="shop-sale-ribbon" src="{% static 'frontend/assets/images/shop-sale-ribbon.png' %}" alt="">
+      </section>
+    </section>
+
+    <section class="section section--catalog" id="shop-catalog">
+      <div class="section-title-row">
+        <div class="title-group">
+          <h2>Shop all</h2>
+          <p>Made for the everyday</p>
+        </div>
+        <span class="result-count" id="result-count"></span>
+      </div>
+      <form class="catalog-tools" id="catalog-form">
+        <label class="search-field">
+          <span class="visually-hidden">Search products</span>
+          <input type="search" name="q" placeholder="Search products">
+        </label>
+        <label class="filter-field">
+          <span class="visually-hidden">Filter by collection</span>
+          <select name="category">
+            <option value="">All collections</option>
+          </select>
+        </label>
+        <a class="clear-link" id="clear-filters" href="{% url 'frontend:shop' %}" hidden>Clear</a>
+      </form>
+      <div class="catalog-layout">
+        <aside class="filter-sidebar" aria-label="Product filters">
+          <h2 class="filter-sidebar-title">Filters</h2>
+          <section class="filter-group" aria-labelledby="filter-tags-title">
+            <h3 id="filter-tags-title">Filter by Tags</h3>
+            <div class="filter-options filter-options--tags" id="tag-filters"></div>
+          </section>
+          <section class="filter-group" aria-labelledby="filter-price-title">
+            <h3 id="filter-price-title">Price</h3>
+            <div class="price-range">
+              <div class="price-range-track" aria-hidden="true"><span id="price-range-fill"></span></div>
+              <input id="minimum-price" class="price-range-input" type="range" aria-label="Minimum price">
+              <input id="maximum-price" class="price-range-input" type="range" aria-label="Maximum price">
+            </div>
+            <div class="price-range-values">
+              <span id="minimum-price-label"></span>
+              <span id="maximum-price-label"></span>
+            </div>
+          </section>
+          <section class="filter-group" aria-labelledby="filter-discount-title">
+            <h3 id="filter-discount-title">Discount</h3>
+            <div class="filter-options" id="discount-filters"></div>
+          </section>
+        </aside>
+        <div class="catalog-results">
+          <div class="loader" id="catalog-loader" role="status" aria-label="Loading products">
+            <div class="item1"></div>
+            <div class="item2"></div>
+            <div class="item3"></div>
+          </div>
+          <div class="product-grid" id="catalog-products"></div>
+          <nav class="pagination" id="catalog-pagination"></nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {% include 'frontend/partials/_footer.html' %}
+  {% include 'frontend/partials/_card.html' %}
+  <script src="{% static 'frontend/js/common.js' %}?v=product-image-loading-1" defer></script>
+  <script src="{% static 'frontend/js/shop.js' %}?v=product-image-loading-1" defer></script>
+</body>
+</html>
